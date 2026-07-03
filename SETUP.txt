@@ -1,0 +1,85 @@
+EVENTEASE — SETUP INSTRUCTIONS
+===============================
+
+1. DATABASE SETUP
+-----------------
+- Make sure MySQL is running (e.g., via XAMPP, WAMP, or Laragon)
+- Open phpMyAdmin or a MySQL client
+- Run the SQL in database.sql to create the database and tables
+
+   Or from command line:
+   mysql -u root -p < database.sql
+
+2. CONFIGURATION
+----------------
+- Open config/db.php
+- Update $username and $password if your MySQL uses different credentials
+  (default: root / empty password)
+
+3. SERVER
+---------
+- Place the project folder in your web server root:
+  • XAMPP: C:\xampp\htdocs\EventEase
+  • WAMP:  C:\wamp64\www\EventEase
+  • Laragon: C:\laragon\www\EventEase
+- Start Apache and MySQL services
+
+4. ACCESS
+---------
+- Open browser and go to: http://localhost/EventEase
+
+5. FILE STRUCTURE
+-----------------
+  index.php          — Main entry (routes pages via ?page=)
+  header.php         — Shared nav, CSS, session checks
+  footer.php         — Shared footer
+  config/db.php      — Database connection settings
+  database.sql       — SQL schema to create tables
+
+  pages/
+    home.php         — Landing page
+    events.php       — Events listing
+    service.php      — Services page
+    contact.php      — Contact form
+    booking.php      — Booking wizard (6 steps + 3D venue viewer)
+    signin.php       — Login
+    register.php     — Registration
+    payment.php      — Payment (credit card / mobile money)
+    invoice.php      — Invoice with download
+
+  admin/
+    index.php        — Admin entry (routes pages via ?page=)
+    login.php        — Standalone admin login
+    header.php       — Admin nav/UI
+    footer.php       — Admin footer
+    dashboard.php    — All bookings table
+    staff.php        — Staff management (admin only)
+
+  Venues/
+    venue1/Venue1.glb  — 3D model for Venue 1
+    venue1/Venue2.glb  — 3D model for Venue 2
+
+6. ADMIN ACCESS
+---------------
+  URL: http://localhost/EventEase/admin/
+  Default email: admin@gmail.com
+  Default password: admin123
+  Two roles: admin (full) and staff (dashboard only)
+
+7. BOOKING FLOW
+---------------
+  Step 1: Event Details
+  Step 2: Choose Venue + Decoration (3D preview)
+  Step 3: Additional Services (Buffet optional → opens Menu step)
+  Step 4: Menu (only if Buffet selected)
+  Step 5: Confirmation
+  Step 6: Payment → Invoice
+
+  Pricing:
+    Venue 1: $2,000    | Decoration White: $300
+    Venue 2: $3,000    | Decoration Gold:  $500
+    Venue 3: $5,000    | Decoration Rose:  $400
+    Venue 4: $1,500    | Decoration Red:   $350
+                        | Decoration Classic: $450
+    Additional services: $200 each
+    Menu items: $3–$28 each
